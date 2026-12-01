@@ -8,6 +8,7 @@
 - Local default: `data/app.sqlite`. `src/db/index.js` and the session store in `server.js` both use it unless `DATABASE_PATH` is set.
 - Docker: `/app/data/app.db` (set in the `Dockerfile`).
 - Git ignores `*.sqlite`, `*.db` and their `-wal`/`-shm` files.
+- If you create a `.env`, set `DATABASE_PATH` to a path that Git ignores, such as `./data/app.sqlite`. Never commit `.env` or a database file.
 
 ## Create a fresh database
 
