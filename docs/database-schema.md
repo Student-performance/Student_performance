@@ -35,3 +35,68 @@ StudentRows (1) -> (N) PredictionResults across runs; UNIQUE(run_id, student_row
 - Enforced by SQLite: `UNIQUE(run_id, student_row_id)`, foreign keys with cascade, and (migration 002, on insert) score between 0 and 1, result record in the same dataset as its run, and run account equal to the dataset owner.
 - Enforced by the service: result IDs match the dataset records exactly (no missing, duplicate or unknown IDs); `total_records` and `at_risk_count` are computed from the saved results; `risk_flag` is `risk_score >= threshold`; reads are filtered by account and return null for runs owned by someone else.
 - Limit: the migration 002 triggers cover inserts only, not later updates.
+
+## Entity-relationship diagram (Sprint 4)
+
+```mermaid
+erDiagram
+    accounts ||--o{ datasets : owns
+    accounts ||--o{ runs : owns
+    datasets ||--o{ student_rows : contains
+    datasets ||--o{ runs : "is scored by"
+    runs ||--o{ prediction_results : produces
+    student_rows ||--o{ prediction_results : "is scored in"
+    accounts {
+        text id PK
+        text email UK
+        text username UK
+        text password_hash
+        text role
+        datetime created_at
+    }
+    datasets {
+        text id PK
+        text account_id FK
+        text filename
+        int row_count
+        int g1_count
+        real g1_mean
+        real g1_min
+        real g1_max
+        datetime created_at
+    }
+    student_rows {
+        text id PK
+        text dataset_id FK
+        int row_index
+        text row_identifier "unique per dataset"
+        text features_json
+        int g1
+    }
+    runs {
+        text id PK
+        text dataset_id FK
+        text account_id FK
+        text model_version
+        text schema_version
+        real threshold
+        int total_records
+        int at_risk_count
+        datetime created_at
+    }
+    prediction_results {
+        text id PK
+        text run_id FK
+        text student_row_id FK
+        real risk_score
+        int risk_flag
+        datetime created_at
+    }
+    sessions {
+        text sid PK
+        int expired
+        text sess
+    }
+```
+
+`sessions` is managed by connect-sqlite3 and has no foreign key. The `_migrations` table (id, applied_at) is managed by the migration runner and is not drawn. Setup and reset steps: [database-setup.md](database-setup.md).
