@@ -165,3 +165,53 @@ For local HTTP development:
 - **Missing Node Module**: Run `npm ci` from the repository root.
 - **Connection Refused in Terminal B**: Ensure Terminal A is running `npm start`.
 - **Non-Default Port**: If running on a port other than `3000`, set `APP_URL` in Terminal B (e.g. `APP_URL=http://localhost:4000 node scripts/check_sprint1_auth.js`).
+
+
+---
+
+## Student Performance course demonstration
+
+Retrospective educational experiment using Express, EJS, local SQLite and a bounded Python CLI.
+Use Node.js 24 LTS and Python 3.12. Run commands from the target repository root in PowerShell 7.
+
+```powershell
+git clone https://github.com/tidalu/student-performance.git
+cd student-performance
+npm ci
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+# Edit .env: PYTHON_PATH=.venv/Scripts/python.exe and a random SESSION_SECRET.
+npm run migrate
+npm run seed
+```
+
+For a source checkout without committed frozen artifacts, prepare them once, in this order:
+
+```powershell
+.venv/Scripts/python ml/download_data.py
+.venv/Scripts/python ml/split_data.py
+.venv/Scripts/python ml/train_candidates.py
+.venv/Scripts/python ml/predict_val_lr.py
+.venv/Scripts/python ml/train_forest.py
+.venv/Scripts/python ml/predict_val_forest.py
+.venv/Scripts/python ml/compare_candidates.py
+# ST and AI review docs/model-freeze-record.md and record actual approval before continuing.
+.venv/Scripts/python ml/freeze_model.py
+.venv/Scripts/python ml/evaluate_heldout.py
+.venv/Scripts/python ml/verify_metrics.py
+```
+
+If frozen artifacts are already committed, verify their checksum with `python ml/verify_provenance.py`; do not retrain or overwrite the held-out evaluation. Never tune on test results.
+
+```powershell
+npm test
+npm start
+```
+
+Open http://localhost:3000. Local demo credentials: admin / password123.
+Register separate accounts to verify ownership. A raw UCI CSV contains 33 columns; ingestion extracts exactly 31 features and strips G2/G3.
+The model uses 276 training, 59 validation and 60 test records, seed 42; validation F1 selects the winner, with Logistic Regression favored within 0.001.
+Only aggregate measured evaluation is shown. No live intervention, consequential decisions or cryptographic signature claims are supported.
+
+Release: commit all reviewed source, lockfiles, documentation, approved model/manifest and aggregate artifacts before creating the annotated v1.0.0 tag on the final merge commit. Exclude local SQLite databases, .env, .venv, node_modules and temporary validation data.
