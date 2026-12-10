@@ -1,0 +1,44 @@
+
+<section class="card-panel">
+  <h1>Help and model glossary</h1>
+  <p>This is a retrospective course demonstration, not a tool for consequential student decisions.</p>
+
+  <h2>Use the application</h2>
+  <ol>
+    <li>Register with a unique username, email and password; then sign in.</li>
+    <li>Upload one UTF-8 CSV, comma- or semicolon-separated, at most 1 MiB and 1–500 records.</li>
+    <li>Supply the 31 canonical features, optionally G2/G3 from the original UCI source; those two columns are discarded.</li>
+    <li>Review G1 statistics and choose Run Risk Prediction. The request waits at most 15 seconds before reporting a timeout.</li>
+    <li>Review saved results and use Previous/Next for additional rows. Use browser Print for the current page.</li>
+  </ol>
+
+  <p>Validation errors identify the row and field, up to 50 errors. A failed upload or prediction saves no partial dataset or run. Correct the input and retry. Only your own datasets and runs are visible.</p>
+
+  <dl>
+    <dt>G1</dt>
+    <dd>First-period grade from 0 to 20, included in model input.</dd>
+
+    <dt>G3</dt>
+    <dd>Final grade, used only to construct offline training/evaluation labels: at risk means G3 &lt; 10.</dd>
+
+    <dt>Risk probability</dt>
+    <dd>The frozen classifier's estimated probability of the historical binary outcome. It does not establish causation or intervention effectiveness.</dd>
+
+    <dt>Threshold</dt>
+    <dd>Fixed at 0.50; scores at or above it receive flag 1.</dd>
+
+    <dt>Precision</dt>
+    <dd>The share of flagged records that actually have the positive label.</dd>
+
+    <dt>Recall</dt>
+    <dd>The share of positive records correctly flagged.</dd>
+
+    <dt>F1</dt>
+    <dd>The harmonic mean of precision and recall.</dd>
+
+    <dt>ROC-AUC</dt>
+    <dd>A probability-ranking measure calculated from continuous held-out scores.</dd>
+  </dl>
+
+  <p>Consult Evaluation for measured aggregate results and limitations of the small Portuguese-school sample.</p>
+</section>
