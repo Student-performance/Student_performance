@@ -1,11 +1,16 @@
+
 <nav class="pagination" aria-label="Pages">
   <% if (pagination.page > 1) { %>
     <a href="?page=<%= pagination.page - 1 %>">Previous</a>
+  <% } else { %>
+    <span class="pagination-disabled" aria-disabled="true">Previous</span>
   <% } %>
 
   <span>Page <%= pagination.page %> of <%= pagination.totalPages %></span>
 
   <% if (pagination.page < pagination.totalPages) { %>
     <a href="?page=<%= pagination.page + 1 %>">Next</a>
+  <% } else { %>
+    <span class="pagination-disabled" aria-disabled="true">Next</span>
   <% } %>
 </nav>
