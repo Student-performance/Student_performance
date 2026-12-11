@@ -1,0 +1,362 @@
+[
+  {
+    "row_id": "row_289",
+    "true_label": 0,
+    "prob": 0.30139916521281057,
+    "pred": 0
+  },
+  {
+    "row_id": "row_367",
+    "true_label": 0,
+    "prob": 0.18878360176831963,
+    "pred": 0
+  },
+  {
+    "row_id": "row_264",
+    "true_label": 1,
+    "prob": 0.40145081453236786,
+    "pred": 0
+  },
+  {
+    "row_id": "row_298",
+    "true_label": 1,
+    "prob": 0.5493535276350324,
+    "pred": 1
+  },
+  {
+    "row_id": "row_082",
+    "true_label": 0,
+    "prob": 0.2710851331309291,
+    "pred": 0
+  },
+  {
+    "row_id": "row_067",
+    "true_label": 0,
+    "prob": 0.26566572125676563,
+    "pred": 0
+  },
+  {
+    "row_id": "row_118",
+    "true_label": 0,
+    "prob": 0.223366649911921,
+    "pred": 0
+  },
+  {
+    "row_id": "row_020",
+    "true_label": 0,
+    "prob": 0.4515978518454283,
+    "pred": 0
+  },
+  {
+    "row_id": "row_048",
+    "true_label": 0,
+    "prob": 0.19191204393958142,
+    "pred": 0
+  },
+  {
+    "row_id": "row_096",
+    "true_label": 0,
+    "prob": 0.5642112451496853,
+    "pred": 1
+  },
+  {
+    "row_id": "row_382",
+    "true_label": 1,
+    "prob": 0.6050198999852499,
+    "pred": 1
+  },
+  {
+    "row_id": "row_366",
+    "true_label": 0,
+    "prob": 0.5233186265689352,
+    "pred": 1
+  },
+  {
+    "row_id": "row_339",
+    "true_label": 0,
+    "prob": 0.22569167392812545,
+    "pred": 0
+  },
+  {
+    "row_id": "row_251",
+    "true_label": 1,
+    "prob": 0.6928589275992246,
+    "pred": 1
+  },
+  {
+    "row_id": "row_150",
+    "true_label": 0,
+    "prob": 0.7207063895654342,
+    "pred": 1
+  },
+  {
+    "row_id": "row_139",
+    "true_label": 0,
+    "prob": 0.43307177488574466,
+    "pred": 0
+  },
+  {
+    "row_id": "row_307",
+    "true_label": 0,
+    "prob": 0.3139950547970456,
+    "pred": 0
+  },
+  {
+    "row_id": "row_191",
+    "true_label": 0,
+    "prob": 0.23210921498253312,
+    "pred": 0
+  },
+  {
+    "row_id": "row_158",
+    "true_label": 0,
+    "prob": 0.7377421342182635,
+    "pred": 1
+  },
+  {
+    "row_id": "row_262",
+    "true_label": 1,
+    "prob": 0.4358354340159501,
+    "pred": 0
+  },
+  {
+    "row_id": "row_330",
+    "true_label": 0,
+    "prob": 0.20336401566883464,
+    "pred": 0
+  },
+  {
+    "row_id": "row_076",
+    "true_label": 0,
+    "prob": 0.432803435859889,
+    "pred": 0
+  },
+  {
+    "row_id": "row_070",
+    "true_label": 0,
+    "prob": 0.28862929178137015,
+    "pred": 0
+  },
+  {
+    "row_id": "row_122",
+    "true_label": 0,
+    "prob": 0.22776469056422755,
+    "pred": 0
+  },
+  {
+    "row_id": "row_132",
+    "true_label": 1,
+    "prob": 0.6156816085057715,
+    "pred": 1
+  },
+  {
+    "row_id": "row_008",
+    "true_label": 1,
+    "prob": 0.49202780200582097,
+    "pred": 0
+  },
+  {
+    "row_id": "row_257",
+    "true_label": 0,
+    "prob": 0.18073582649813846,
+    "pred": 0
+  },
+  {
+    "row_id": "row_152",
+    "true_label": 0,
+    "prob": 0.39483625417224255,
+    "pred": 0
+  },
+  {
+    "row_id": "row_358",
+    "true_label": 0,
+    "prob": 0.20940975958196287,
+    "pred": 0
+  },
+  {
+    "row_id": "row_316",
+    "true_label": 0,
+    "prob": 0.3815828490014479,
+    "pred": 0
+  },
+  {
+    "row_id": "row_117",
+    "true_label": 0,
+    "prob": 0.21302961079846386,
+    "pred": 0
+  },
+  {
+    "row_id": "row_303",
+    "true_label": 0,
+    "prob": 0.2284665817244421,
+    "pred": 0
+  },
+  {
+    "row_id": "row_077",
+    "true_label": 0,
+    "prob": 0.26022585269797277,
+    "pred": 0
+  },
+  {
+    "row_id": "row_059",
+    "true_label": 1,
+    "prob": 0.4985219583058771,
+    "pred": 0
+  },
+  {
+    "row_id": "row_146",
+    "true_label": 0,
+    "prob": 0.535782643639622,
+    "pred": 1
+  },
+  {
+    "row_id": "row_061",
+    "true_label": 0,
+    "prob": 0.4360682281806775,
+    "pred": 0
+  },
+  {
+    "row_id": "row_239",
+    "true_label": 0,
+    "prob": 0.31714376544532585,
+    "pred": 0
+  },
+  {
+    "row_id": "row_219",
+    "true_label": 1,
+    "prob": 0.47798499231478736,
+    "pred": 0
+  },
+  {
+    "row_id": "row_271",
+    "true_label": 1,
+    "prob": 0.7542806894957427,
+    "pred": 1
+  },
+  {
+    "row_id": "row_195",
+    "true_label": 0,
+    "prob": 0.1894596840349474,
+    "pred": 0
+  },
+  {
+    "row_id": "row_312",
+    "true_label": 0,
+    "prob": 0.3669453989989251,
+    "pred": 0
+  },
+  {
+    "row_id": "row_384",
+    "true_label": 1,
+    "prob": 0.6908790181617798,
+    "pred": 1
+  },
+  {
+    "row_id": "row_001",
+    "true_label": 1,
+    "prob": 0.5007937032554733,
+    "pred": 1
+  },
+  {
+    "row_id": "row_097",
+    "true_label": 0,
+    "prob": 0.36786648140431394,
+    "pred": 0
+  },
+  {
+    "row_id": "row_153",
+    "true_label": 0,
+    "prob": 0.6691277407568771,
+    "pred": 1
+  },
+  {
+    "row_id": "row_349",
+    "true_label": 0,
+    "prob": 0.2443001022583351,
+    "pred": 0
+  },
+  {
+    "row_id": "row_332",
+    "true_label": 0,
+    "prob": 0.3152459224561272,
+    "pred": 0
+  },
+  {
+    "row_id": "row_323",
+    "true_label": 0,
+    "prob": 0.2673867883907556,
+    "pred": 0
+  },
+  {
+    "row_id": "row_112",
+    "true_label": 0,
+    "prob": 0.6415467971334651,
+    "pred": 1
+  },
+  {
+    "row_id": "row_083",
+    "true_label": 1,
+    "prob": 0.5295499272305738,
+    "pred": 1
+  },
+  {
+    "row_id": "row_248",
+    "true_label": 1,
+    "prob": 0.7093820847289014,
+    "pred": 1
+  },
+  {
+    "row_id": "row_335",
+    "true_label": 1,
+    "prob": 0.5411510483469801,
+    "pred": 1
+  },
+  {
+    "row_id": "row_243",
+    "true_label": 1,
+    "prob": 0.4669457242637008,
+    "pred": 0
+  },
+  {
+    "row_id": "row_226",
+    "true_label": 1,
+    "prob": 0.6437490584468325,
+    "pred": 1
+  },
+  {
+    "row_id": "row_002",
+    "true_label": 1,
+    "prob": 0.5000342929255666,
+    "pred": 1
+  },
+  {
+    "row_id": "row_065",
+    "true_label": 0,
+    "prob": 0.564425362062517,
+    "pred": 1
+  },
+  {
+    "row_id": "row_080",
+    "true_label": 1,
+    "prob": 0.48880968670163966,
+    "pred": 0
+  },
+  {
+    "row_id": "row_224",
+    "true_label": 0,
+    "prob": 0.28838073380767354,
+    "pred": 0
+  },
+  {
+    "row_id": "row_296",
+    "true_label": 0,
+    "prob": 0.20052887720257298,
+    "pred": 0
+  },
+  {
+    "row_id": "row_329",
+    "true_label": 1,
+    "prob": 0.457176699859391,
+    "pred": 0
+  }
+]
