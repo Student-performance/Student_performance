@@ -53,3 +53,24 @@ Small retrospective sample and limited geography; uncertainty and domain shift l
 
 ## Rerun policy
 The evaluator refuses to overwrite an existing result. Record authorized reproduction in a separate clean checkout; do not erase unfavorable results or change the frozen model after inspecting test performance.
+
+## ST independent verification (S4-ST-01)
+
+### Step 2 — Held-out metrics recomputed independently
+- Reviewed artifacts: ml/artifacts/heldout_predictions.json, ml/artifacts/heldout_evaluation.json (S4-AI-01), ml/artifacts/split_manifest.json, ml/models/model_metadata.json, data/test.csv
+- Command and exit: .venv/Scripts/python.exe ml/verify_metrics.py (Exit code 0)
+- Method: confusion counts and metrics recomputed by hand from the 60 saved row-level predictions (standard library only, no scikit-learn, model not loaded), then compared with heldout_evaluation.json rounded to 4 decimals.
+- Checks passed:
+  - The 60 row IDs are unique and equal the manifest's test_ids in the same order.
+  - Positive class = 1 = at risk (G3 < 10); every true_label matches G3 in data/test.csv.
+  - Every pred equals int(prob >= 0.5); all probabilities are finite and between 0 and 1.
+  - The evaluated model file has the frozen SHA-256 (60c72218…) and threshold 0.5, i.e. the Random Forest from the S3-ST-01 freeze record.
+- Measured values (held-out test, N=60: 20 at risk / 40 not at risk):
+
+| TP | FP | FN | TN | Accuracy | Precision | Recall | F1 | ROC AUC |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 8 | 8 | 32 | 0.7333 | 0.6000 | 0.6000 | 0.6000 | 0.8475 |
+
+  TP+FP+FN+TN = 60. All values match the reported JSON to 4 decimals; no undefined denominators.
+- Validation vs test: F1 fell from 0.85 (validation, N=59) to 0.60 (test, N=60). This difference is reported, not corrected: the test result is the final estimate for the frozen model, and the model was not retrained or re-tuned. Part of the drop is expected, because the validation set was also used to choose between candidates, which makes the winner's validation score optimistic. With only about 20 positive cases in each set, one or two students change F1 noticeably, so neither number is a precise estimate. No confidence intervals or significance tests were calculated.
+- Reviewer decision/date: [pending until performed]
