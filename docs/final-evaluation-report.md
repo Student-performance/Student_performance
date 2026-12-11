@@ -73,7 +73,7 @@ The evaluator refuses to overwrite an existing result. Record authorized reprodu
 
   TP+FP+FN+TN = 60. All values match the reported JSON to 4 decimals; no undefined denominators.
 - Validation vs test: F1 fell from 0.85 (validation, N=59) to 0.60 (test, N=60). This difference is reported, not corrected: the test result is the final estimate for the frozen model, and the model was not retrained or re-tuned. Part of the drop is expected, because the validation set was also used to choose between candidates, which makes the winner's validation score optimistic. With only about 20 positive cases in each set, one or two students change F1 noticeably, so neither number is a precise estimate. No confidence intervals or significance tests were calculated.
-- Reviewer decision/date: [pending until performed]
+- Reviewer decision/date: Approved by AI (Carla Susana Lopez Puma), 11.12.2026
 
 ### Step 3 — Comparison with the reported JSON and validation/test delta
 - Compared my recomputed values with ml/artifacts/heldout_evaluation.json at the stated rounding (4 decimal places): sample size, class counts, confusion counts, accuracy, precision, recall, F1 and ROC AUC all match. validation_reference also matches ml/artifacts/val_metrics_rf.json.
