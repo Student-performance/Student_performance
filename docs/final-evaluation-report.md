@@ -100,4 +100,4 @@ The evaluator refuses to overwrite an existing result. Record authorized reprodu
 Precision is the proportion of flagged cases with a positive label; recall is the proportion of positive cases flagged; F1 is their harmonic mean; ROC-AUC summarizes probability ranking. W2 must read measured values from heldout_evaluation.json rather than copying an example.
 - Evaluation page check (11.12.2026): views/evaluation/index.ejs states that predictions must never be used for consequential decisions about real students. OK
 - Positive label = at risk (G3 < 10). Accuracy = share of all records classified correctly. Test set = 60 records never used for training or model choice.
-- Approved aggregate: ml/artifacts/heldout_evaluation.json (verified by ST, see above). Sent to W2 on 11.12.2026; receipt confirmed: pending
+- Approved aggregate: ml/artifacts/heldout_evaluation.json (verified by ST, see above). Sent to W2 on 11.12.2026; receipt confirmed: 11.12.2026
