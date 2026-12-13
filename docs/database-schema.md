@@ -18,13 +18,13 @@ StudentRows (1) -> (N) PredictionResults across runs; UNIQUE(run_id, student_row
 - `UNIQUE(dataset_id, row_identifier)`: the same source row cannot appear twice in one dataset.
 - `UNIQUE(run_id, student_row_id)`: a run gives at most one result per student row.
 - `NOT NULL`, unique email/username (case-insensitive) and default values.
+- On insert only (migration 002 triggers): `risk_score` between 0 and 1, a result's student row in the same dataset as its run, and a run's account equal to its dataset's owner. Updates made later are not covered.
 
 ## Enforced by the service, not by SQLite
 - `features_json` is stored as plain text. The import service must validate it against the frozen schema.
 - Input rules such as username format and password length (8-72 bytes) are checked in the routes.
-- `runs.account_id` must match the owner of `runs.dataset_id`. SQLite checks each foreign key separately, not that both point to the same account.
-- A result's `student_row_id` must belong to the same dataset as its run. The foreign key only checks that the row exists.
 - Ownership: every query must filter by the logged-in account, otherwise one user could read another user's datasets.
+- Before writing a run, `saveCompletedRun` checks that the dataset belongs to the account and that the result IDs match the dataset's records exactly, so the caller gets a clear error. The migration 002 triggers are a second barrier.
 - `role` has no CHECK constraint, so the service must only write valid values.
 - The `sessions` table belongs to connect-sqlite3 and has no foreign key; the user ID lives inside the serialized `sess` column.
 
