@@ -10,6 +10,10 @@
 - Git ignores `*.sqlite`, `*.db` and their `-wal`/`-shm` files.
 - If you create a `.env`, set `DATABASE_PATH` to a path that Git ignores, such as `./data/app.sqlite`. Never commit `.env` or a database file.
 
+## Prerequisites
+- Node.js 24 (see `engines` in `package.json`). From the repository root run `npm install` once before the commands below.
+- Python is not needed for the database steps.
+
 ## Create a fresh database
 
     npm run migrate   # applies migrations/*.sql in order and records them in _migrations
