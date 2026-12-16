@@ -35,4 +35,4 @@ RUN mkdir -p /app/data
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD ["sh", "-c", "npm run seed && exec npm start"]
