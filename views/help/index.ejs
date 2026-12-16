@@ -1,44 +1,113 @@
+<section class="panel card-panel">
+  <div class="help-header">
+    <div>
+      <h1>Help and model glossary</h1>
+      <p class="muted">Quick guide to uploading datasets, running predictions, and reading model metrics.</p>
+    </div>
+    <div class="help-quick-links">
+      <a href="/datasets/upload" class="button-small">Upload CSV</a>
+      <a href="/evaluation" class="help-link-outline">View Evaluation</a>
+    </div>
+  </div>
+  <div class="eval-info-callout mt-2">
+    <strong>Educational Prototype Notice</strong>
+    <p>This is a retrospective course demonstration, not a tool for consequential student decisions. Predictions reflect statistical associations from historical data and do not establish causation or intervention effectiveness.</p>
+  </div>
+</section>
 
-<section class="card-panel">
-  <h1>Help and model glossary</h1>
-  <p>This is a retrospective course demonstration, not a tool for consequential student decisions.</p>
-
+<section class="panel card-panel mt-4">
   <h2>Use the application</h2>
-  <ol>
-    <li>Register with a unique username, email and password; then sign in.</li>
-    <li>Upload one UTF-8 CSV, comma- or semicolon-separated, at most 1 MiB and 1–500 records.</li>
-    <li>Supply the 31 canonical features, optionally G2/G3 from the original UCI source; those two columns are discarded.</li>
-    <li>Review G1 statistics and choose Run Risk Prediction. The request waits at most 15 seconds before reporting a timeout.</li>
-    <li>Review saved results and use Previous/Next for additional rows. Use browser Print for the current page.</li>
+  <ol class="help-steps mt-2">
+    <li class="help-step">
+      <span class="help-step-num" aria-hidden="true">1</span>
+      <div>
+        <strong>Create an account &amp; sign in</strong>
+        <p>Register with a unique username, email, and password; then sign in.</p>
+      </div>
+    </li>
+    <li class="help-step">
+      <span class="help-step-num" aria-hidden="true">2</span>
+      <div>
+        <strong>Upload a student CSV</strong>
+        <p>Upload one UTF-8 CSV, comma- or semicolon-separated, at most <code>1 MiB</code> and <code>1–500</code> records.</p>
+      </div>
+    </li>
+    <li class="help-step">
+      <span class="help-step-num" aria-hidden="true">3</span>
+      <div>
+        <strong>Provide the 31 canonical features</strong>
+        <p>Supply the 31 canonical features, optionally <code>G2</code>/<code>G3</code> from the original UCI source; those two columns are automatically discarded.</p>
+      </div>
+    </li>
+    <li class="help-step">
+      <span class="help-step-num" aria-hidden="true">4</span>
+      <div>
+        <strong>Inspect G1 statistics &amp; run prediction</strong>
+        <p>Review G1 statistics and choose <strong>Run Risk Prediction</strong>. The request waits at most <code>15 seconds</code> before reporting a timeout.</p>
+      </div>
+    </li>
+    <li class="help-step">
+      <span class="help-step-num" aria-hidden="true">5</span>
+      <div>
+        <strong>Review &amp; print saved results</strong>
+        <p>Review saved results and use <strong>Previous</strong>/<strong>Next</strong> for additional rows. Use browser Print for the current page.</p>
+      </div>
+    </li>
   </ol>
 
-  <p>Validation errors identify the row and field, up to 50 errors. A failed upload or prediction saves no partial dataset or run. Correct the input and retry. Only your own datasets and runs are visible.</p>
+  <div class="help-note mt-4">
+    <strong>Validation &amp; Account Privacy:</strong>
+    Validation errors identify the row and field, up to 50 errors. A failed upload or prediction saves no partial dataset or run—correct the input and retry. Only your own datasets and runs are visible.
+  </div>
+</section>
 
-  <dl>
-    <dt>G1</dt>
-    <dd>First-period grade from 0 to 20, included in model input.</dd>
+<section class="panel card-panel mt-4">
+  <h2>Model glossary</h2>
+  <p class="muted">Plain-language definitions of the grades, scores, and evaluation metrics used across the app.</p>
 
-    <dt>G3</dt>
-    <dd>Final grade, used only to construct offline training/evaluation labels: at risk means G3 &lt; 10.</dd>
+  <dl class="help-glossary mt-4">
+    <div class="help-glossary-item">
+      <dt>G1</dt>
+      <dd>First-period grade from 0 to 20, included in model input.</dd>
+    </div>
 
-    <dt>Risk probability</dt>
-    <dd>The frozen classifier's estimated probability of the historical binary outcome. It does not establish causation or intervention effectiveness.</dd>
+    <div class="help-glossary-item">
+      <dt>G3</dt>
+      <dd>Final grade, used only to construct offline training/evaluation labels: at risk means <code>G3 &lt; 10</code>.</dd>
+    </div>
 
-    <dt>Threshold</dt>
-    <dd>Fixed at 0.50; scores at or above it receive flag 1.</dd>
+    <div class="help-glossary-item">
+      <dt>Risk probability</dt>
+      <dd>The frozen classifier's estimated probability of the historical binary outcome. It does not establish causation or intervention effectiveness.</dd>
+    </div>
 
-    <dt>Precision</dt>
-    <dd>The share of flagged records that actually have the positive label.</dd>
+    <div class="help-glossary-item">
+      <dt>Threshold</dt>
+      <dd>Fixed at <code>0.50</code>; scores at or above it receive flag <code>1</code> (At-Risk).</dd>
+    </div>
 
-    <dt>Recall</dt>
-    <dd>The share of positive records correctly flagged.</dd>
+    <div class="help-glossary-item">
+      <dt>Precision</dt>
+      <dd>The share of flagged records that actually have the positive label.</dd>
+    </div>
 
-    <dt>F1</dt>
-    <dd>The harmonic mean of precision and recall.</dd>
+    <div class="help-glossary-item">
+      <dt>Recall</dt>
+      <dd>The share of positive records correctly flagged.</dd>
+    </div>
 
-    <dt>ROC-AUC</dt>
-    <dd>A probability-ranking measure calculated from continuous held-out scores.</dd>
+    <div class="help-glossary-item">
+      <dt>F1</dt>
+      <dd>The harmonic mean of precision and recall.</dd>
+    </div>
+
+    <div class="help-glossary-item">
+      <dt>ROC-AUC</dt>
+      <dd>A probability-ranking measure calculated from continuous held-out scores.</dd>
+    </div>
   </dl>
 
-  <p>Consult Evaluation for measured aggregate results and limitations of the small Portuguese-school sample.</p>
+  <p class="muted mt-4">
+    Consult <a href="/evaluation" class="link-primary">Evaluation</a> for measured aggregate results and limitations of the small Portuguese-school sample.
+  </p>
 </section>

@@ -1339,3 +1339,272 @@ body {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Sprint 4 Evaluation Page & Utility Classes
+   ========================================================================== */
+
+.muted {
+  color: var(--color-muted, #64748b);
+  line-height: 1.5;
+}
+
+.mt-2 {
+  margin-top: 12px;
+}
+
+.mt-4 {
+  margin-top: 24px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.text-center,
+.data-table.text-center th,
+.data-table.text-center td {
+  text-align: center;
+}
+
+.data-table.text-center tbody th {
+  text-align: left;
+}
+
+.text-primary {
+  color: var(--color-primary, #19724f);
+}
+
+.metric-card {
+  background: var(--color-surface, #f2f5f1);
+  border: 1px solid var(--color-border, #e2e8e0);
+  border-radius: var(--border-radius-md, 10px);
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted, #64748b);
+}
+
+.metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink, #19372d);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-value.text-primary {
+  color: var(--color-primary, #19724f);
+}
+
+.data-table td.bg-success-light,
+.bg-success-light {
+  background: var(--color-success-bg, #dcfce7);
+  color: #166534;
+}
+
+.data-table td.bg-danger-light,
+.bg-danger-light {
+  background: var(--color-danger-bg, #fee2e2);
+  color: #991b1b;
+}
+
+.data-table tbody tr.selected-row {
+  background: var(--color-primary-light, #e8f5ee);
+  color: var(--color-ink, #19372d);
+}
+
+.data-table tbody tr.selected-row td {
+  border-top: 1px solid var(--color-primary, #19724f);
+  border-bottom: 1px solid var(--color-primary, #19724f);
+}
+
+.eval-info-callout {
+  background: var(--color-primary-light, #e8f5ee);
+  border: 1px solid var(--color-border, #e2e8e0);
+  border-left: 4px solid var(--color-primary, #19724f);
+  border-radius: var(--border-radius-md, 10px);
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-ink, #19372d);
+}
+
+.eval-info-callout strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-primary, #19724f);
+}
+
+.eval-info-callout p {
+  margin: 0;
+}
+
+.eval-info-callout code {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  background: rgba(25, 55, 45, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Help & Model Glossary Page
+   ========================================================================== */
+
+.help-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.help-header h1 {
+  margin: 0 0 6px 0;
+  font-size: 1.75rem;
+  color: var(--color-ink, #19372d);
+}
+
+.help-header p {
+  margin: 0;
+}
+
+.help-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.help-link-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border: 1px solid var(--color-border, #e2e8e0);
+  border-radius: 6px;
+  background: var(--color-panel, #ffffff);
+  color: var(--color-ink, #19372d);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.help-link-outline:hover {
+  background: var(--color-surface, #f2f5f1);
+  border-color: var(--color-primary, #19724f);
+  color: var(--color-primary, #19724f);
+}
+
+.help-steps {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--color-surface, #f2f5f1);
+  border: 1px solid var(--color-border, #e2e8e0);
+  border-radius: var(--border-radius-md, 10px);
+}
+
+.help-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary, #19724f);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.help-step strong {
+  display: block;
+  color: var(--color-ink, #19372d);
+  margin-bottom: 3px;
+}
+
+.help-step p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted, #64748b);
+}
+
+.help-step code,
+.help-glossary-item code {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  background: rgba(25, 55, 45, 0.08);
+  color: var(--color-ink, #19372d);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.help-note {
+  background: var(--color-card-scrum, #faf8f5);
+  border: 1px solid var(--color-border, #e2e8e0);
+  border-radius: var(--border-radius-md, 10px);
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-ink, #19372d);
+}
+
+.help-glossary {
+  margin: 20px 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.help-glossary-item {
+  background: var(--color-surface, #f2f5f1);
+  border: 1px solid var(--color-border, #e2e8e0);
+  border-radius: var(--border-radius-md, 10px);
+  padding: 16px;
+}
+
+.help-glossary-item dt {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-primary, #19724f);
+  margin-bottom: 6px;
+}
+
+.help-glossary-item dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink, #19372d);
+}
+
+@media (max-width: 640px) {
+  .help-glossary {
+    grid-template-columns: 1fr;
+  }
+}
