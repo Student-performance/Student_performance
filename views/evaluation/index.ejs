@@ -1,6 +1,16 @@
 <div class="panel card-panel">
   <h2>Model Performance & Evaluation Transparency</h2>
-  <p class="muted">Held-out evaluation conducted on <%= new Date(evaluation.evaluated_at).toLocaleDateString() %> &middot; Model: <code><%= evaluation.model_version %></code></p>
+  <p class="muted">Held-out evaluation conducted on <%= new Date(evaluation.evaluated_at).toLocaleDateString() %> &middot; Model: <code><%= evaluation.model_version %></code> &middot; Threshold: <code><%= evaluation.threshold.toFixed(2) %></code></p>
+  <div class="eval-info-callout mt-2">
+    <strong>Why is this page read-only (static)?</strong>
+    <p>
+      These numbers report the official offline benchmark of the frozen <code><%= evaluation.model_version %></code> classifier,
+      loaded directly from the verified artifact <code>ml/artifacts/heldout_evaluation.json</code> and never recomputed on page load.
+      Under our evaluation protocol, the model was frozen after validation (N=<%= evaluation.validation_reference.sample_size || 59 %>)
+      and evaluated <strong>once</strong> on the quarantined held-out test set (N=<%= evaluation.held_out.sample_size %>, where true final grades <code>G3</code> are known).
+      Uploading new CSV datasets does not change this page because new uploads strip <code>G2</code>/<code>G3</code> and have no ground-truth final grades—view per-dataset risk predictions from <a href="/datasets" class="link-primary">My Datasets</a>.
+    </p>
+  </div>
   <div class="grid-4 grid mt-4">
     <div class="metric-card card"><span class="metric-label">Sample Size</span><strong class="metric-value"><%= evaluation.held_out.sample_size %></strong></div>
     <div class="metric-card card"><span class="metric-label">Accuracy</span><strong class="metric-value"><%= (evaluation.held_out.accuracy * 100).toFixed(1) %>%</strong></div>
