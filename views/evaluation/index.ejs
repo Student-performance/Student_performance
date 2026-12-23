@@ -1,28 +1,91 @@
+
 <div class="panel card-panel">
-  <h2>Model Performance & Evaluation Transparency</h2>
-  <p class="muted">Held-out evaluation conducted on <%= new Date(evaluation.evaluated_at).toLocaleDateString() %> &middot; Model: <code><%= evaluation.model_version %></code> &middot; Threshold: <code><%= evaluation.threshold.toFixed(2) %></code></p>
+  <h2>Model Performance &amp; Evaluation Transparency</h2>
+
+  <p class="muted">
+    Held-out evaluation conducted on
+    <%= new Date(evaluation.evaluated_at).toLocaleDateString() %>
+    &middot; Model:
+    <code><%= evaluation.model_version %></code>
+    &middot; Threshold:
+    <code><%= Number(evaluation.threshold).toFixed(2) %></code>
+  </p>
+
   <div class="eval-info-callout mt-2">
-    <strong>Why is this page read-only (static)?</strong>
+    <strong>Why is this page read-only?</strong>
     <p>
-      These numbers report the official offline benchmark of the frozen <code><%= evaluation.model_version %></code> classifier,
-      loaded directly from the verified artifact <code>ml/artifacts/heldout_evaluation.json</code> and never recomputed on page load.
-      Under our evaluation protocol, the model was frozen after validation (N=<%= evaluation.validation_reference.sample_size || 59 %>)
-      and evaluated <strong>once</strong> on the quarantined held-out test set (N=<%= evaluation.held_out.sample_size %>, where true final grades <code>G3</code> are known).
-      Uploading new CSV datasets does not change this page because new uploads strip <code>G2</code>/<code>G3</code> and have no ground-truth final grades—view per-dataset risk predictions from <a href="/datasets" class="link-primary">My Datasets</a>.
+      These are the official results of the frozen
+      <code><%= evaluation.model_version %></code> classifier.
+      They are loaded directly from the verified evaluation file and are
+      not recalculated when this page opens.
+    </p>
+    <p>
+      The model was selected using the validation set
+      (N=<%= evaluation.validation_reference.sample_size %>)
+      and then evaluated once on a separate test set of
+      <strong><%= evaluation.held_out.sample_size %> students</strong>.
+      This test set contained
+      <strong><%= evaluation.held_out.positive_cases %> students actually at risk</strong>
+      and <%= evaluation.held_out.negative_cases %> who were not at risk.
+      These students were not used to train or select the model.
+    </p>
+    <p>
+      Uploading new CSV files does not change these results.
+      View individual dataset predictions in
+      <a href="/datasets" class="link-primary">My Datasets</a>.
     </p>
   </div>
-  <div class="grid-4 grid mt-4">
-    <div class="metric-card card"><span class="metric-label">Sample Size</span><strong class="metric-value"><%= evaluation.held_out.sample_size %></strong></div>
-    <div class="metric-card card"><span class="metric-label">Accuracy</span><strong class="metric-value"><%= (evaluation.held_out.accuracy * 100).toFixed(1) %>%</strong></div>
-    <div class="metric-card card"><span class="metric-label">Sensitivity (Recall)</span><strong class="metric-value text-primary"><%= (evaluation.held_out.recall * 100).toFixed(1) %>%</strong></div>
-    <div class="metric-card card"><span class="metric-label">ROC-AUC</span><strong class="metric-value"><%= evaluation.held_out.roc_auc.toFixed(3) %></strong></div>
+
+  <div class="grid-3 grid mt-4">
+    <div class="metric-card card">
+      <span class="metric-label">Sample Size</span>
+      <strong class="metric-value"><%= evaluation.held_out.sample_size %></strong>
+    </div>
+    <div class="metric-card card">
+      <span class="metric-label">Accuracy</span>
+      <strong class="metric-value"><%= (evaluation.held_out.accuracy * 100).toFixed(1) %>%</strong>
+    </div>
+    <div class="metric-card card">
+      <span class="metric-label">Precision</span>
+      <strong class="metric-value"><%= (evaluation.held_out.precision * 100).toFixed(1) %>%</strong>
+    </div>
+    <div class="metric-card card">
+      <span class="metric-label">Recall</span>
+      <strong class="metric-value"><%= (evaluation.held_out.recall * 100).toFixed(1) %>%</strong>
+    </div>
+    <div class="metric-card card">
+      <span class="metric-label">F1 Score</span>
+      <strong class="metric-value"><%= (evaluation.held_out.f1_score * 100).toFixed(1) %>%</strong>
+    </div>
+    <div class="metric-card card">
+      <span class="metric-label">ROC AUC</span>
+      <strong class="metric-value"><%= evaluation.held_out.roc_auc.toFixed(3) %></strong>
+    </div>
   </div>
 </div>
+
 <div class="panel card-panel mt-4">
-  <h3>Held-Out Confusion Matrix (N=60)</h3>
+  <h3>Understanding the Performance Measurements</h3>
+  <ul>
+    <li><strong>Accuracy:</strong> The share of all students classified correctly.</li>
+    <li><strong>Precision:</strong> Of the students flagged as at risk, the share who really had G3 below 10.</li>
+    <li><strong>Recall:</strong> Of the students who really had G3 below 10, the share the model flagged.</li>
+    <li><strong>F1 Score:</strong> A combined measure of precision and recall.</li>
+    <li><strong>ROC AUC:</strong> How well the model ranks at-risk students above others using their risk scores. A score of 0.5 means random ranking; 1.0 means perfect ranking.</li>    
+  </ul>
+</div>
+
+<div class="panel card-panel mt-4">
+  <h3>Held-Out Confusion Matrix (N=<%= evaluation.held_out.sample_size %>)</h3>
+
   <table class="data-table w-full mt-2 text-center">
     <thead>
-      <tr><th>Actual \ Predicted</th><th>Predicted At-Risk (Score &ge; 0.50)</th><th>Predicted Clear (Score &lt; 0.50)</th><th>Total Actual</th></tr>
+      <tr>
+        <th>Actual \ Predicted</th>
+        <th>Predicted At-Risk (Score &ge; <%= evaluation.threshold.toFixed(2) %>)</th>
+        <th>Predicted Clear (Score &lt; <%= evaluation.threshold.toFixed(2) %>)</th>
+        <th>Total Actual</th>
+      </tr>
     </thead>
     <tbody>
       <tr>
@@ -46,17 +109,49 @@
     </tbody>
   </table>
 </div>
+
 <div class="panel card-panel mt-4">
-  <h3>Generalization Stability: Validation (N=59) vs Held-Out Test (N=60)</h3>
+  <h3>Validation (N=<%= evaluation.validation_reference.sample_size %>) vs Held-Out Test (N=<%= evaluation.held_out.sample_size %>)</h3>
+
   <table class="data-table w-full mt-2">
-    <thead><tr><th>Partition</th><th>Sample Size</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr></thead>
+    <thead>
+      <tr>
+        <th>Partition</th>
+        <th>Sample Size</th>
+        <th>Accuracy</th>
+        <th>Precision</th>
+        <th>Recall</th>
+        <th>F1 Score</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><td>Validation Split (Selection)</td><td><%= evaluation.validation_reference.sample_size || 59 %></td><td><%= Number(evaluation.validation_reference.accuracy).toFixed(4) %></td><td><%= Number(evaluation.validation_reference.precision).toFixed(4) %></td><td><%= Number(evaluation.validation_reference.recall).toFixed(4) %></td><td><%= Number(evaluation.validation_reference.f1 ?? evaluation.validation_reference.f1_score).toFixed(4) %></td></tr>
-      <tr class="selected-row"><td><strong>Held-Out Test Split (Final)</strong></td><td><strong><%= evaluation.held_out.sample_size %></strong></td><td><strong><%= Number(evaluation.held_out.accuracy).toFixed(4) %></strong></td><td><strong><%= Number(evaluation.held_out.precision).toFixed(4) %></strong></td><td><strong><%= Number(evaluation.held_out.recall).toFixed(4) %></strong></td><td><strong><%= Number(evaluation.held_out.f1_score).toFixed(4) %></strong></td></tr>
+      <tr>
+        <td>Validation Split (Selection)</td>
+        <td><%= evaluation.validation_reference.sample_size %></td>
+        <td><%= Number(evaluation.validation_reference.accuracy).toFixed(4) %></td>
+        <td><%= Number(evaluation.validation_reference.precision).toFixed(4) %></td>
+        <td><%= Number(evaluation.validation_reference.recall).toFixed(4) %></td>
+        <td><%= Number(evaluation.validation_reference.f1 ?? evaluation.validation_reference.f1_score).toFixed(4) %></td>
+      </tr>
+      <tr class="selected-row">
+        <td><strong>Held-Out Test (Final)</strong></td>
+        <td><strong><%= evaluation.held_out.sample_size %></strong></td>
+        <td><strong><%= Number(evaluation.held_out.accuracy).toFixed(4) %></strong></td>
+        <td><strong><%= Number(evaluation.held_out.precision).toFixed(4) %></strong></td>
+        <td><strong><%= Number(evaluation.held_out.recall).toFixed(4) %></strong></td>
+        <td><strong><%= Number(evaluation.held_out.f1_score).toFixed(4) %></strong></td>
+      </tr>
     </tbody>
   </table>
 </div>
+
 <div class="panel card-panel mt-4">
   <h3>Limitations &amp; Interpretation Boundaries</h3>
-  <p class="muted">This is a retrospective educational demonstration based on a small sample (395 mathematics records from two Portuguese schools; 60 held-out test records). Statistical association does not establish causation or intervention effectiveness, and predictions must never be used for consequential decisions about real students.</p>
+  <p class="muted">
+    This is a retrospective educational demonstration based on 395 mathematics
+    records from two Portuguese schools, including 60 held-out test records.
+    Statistical association does not establish causation or prove that
+    interventions will be effective. Predictions must never be used for
+    consequential decisions about real students.
+  </p>
 </div>
