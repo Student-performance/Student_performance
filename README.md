@@ -16,8 +16,8 @@
 | `GET /datasets`, `GET /datasets/:id` | Complete | Owner-scoped dataset list, paginated student rows, and G1 summary stats |
 | `GET /datasets/upload`, `POST /datasets/upload` | Complete | Atomic CSV ingestion extracting 31 canonical features (strips `G2`/`G3`) |
 | `POST /datasets/:id/predict`, `GET /runs/:id` | Complete | Bounded Python CLI inference (`student_risk_v1`, threshold `0.5`), atomic run persistence, paginated owner-scoped results |
-| `GET /evaluation` | Pending held-out artifact | Authenticated evaluation route (requires Sprint 4 `ml/artifacts/heldout_evaluation.json`) |
-| `GET /help` | Pending Sprint 4 | Help documentation route |
+| `GET /evaluation` | Complete | Read-only offline held-out evaluation loaded from `ml/artifacts/heldout_evaluation.json` (`N=60`) |
+| `GET /help` | Complete | Authenticated help guide and plain-language model glossary |
 
 ---
 
@@ -144,7 +144,7 @@ Open [http://localhost:3000](http://localhost:3000) in a browser to verify regis
 - **Frozen Model**: `student_risk_v1` (`ml/models/student_risk_v1.pkl` + `ml/models/model_metadata.json`), a Random Forest selected on validation F1 (with Logistic Regression favored within `0.001`) at threshold `0.5`. See `docs/frozen-cli-handoff.md` and `docs/reports/sprint-03-freeze-report.md`.
 - **Scope**: Only aggregate measured evaluation is shown. Never tune on held-out test results. No live intervention, consequential decision-making, or cryptographic signature claims are supported.
 
-If frozen artifacts are already committed, verify the CLI with `ml/check_sprint3_cli.py` and do **not** retrain or overwrite the frozen model. To reproduce candidate training and freezing from scratch on a clean checkout without artifacts:
+If frozen artifacts are already committed, verify the CLI with `ml/check_sprint3_cli.py` and verify the held-out metrics with `ml/verify_metrics.py`; do **not** retrain or overwrite the frozen model or held-out evaluation. To reproduce candidate training, freezing, and held-out evaluation from scratch on a clean checkout without artifacts:
 
 ```bash
 .venv/bin/python ml/download_data.py
@@ -156,7 +156,11 @@ If frozen artifacts are already committed, verify the CLI with `ml/check_sprint3
 .venv/bin/python ml/audit_validation_s3.py
 # Review docs/reports/sprint-03-freeze-report.md before freezing:
 .venv/bin/python ml/freeze_model.py
+.venv/bin/python ml/evaluate_heldout.py
+.venv/bin/python ml/verify_metrics.py
 ```
+
+Never tune on held-out test results. On Windows PowerShell, replace `.venv/bin/python` with `.venv/Scripts/python.exe`.
 
 ---
 
@@ -176,3 +180,5 @@ For local HTTP development:
 - **Missing Node Modules**: Run `npm ci` from the repository root.
 - **Connection Refused in Terminal B**: Ensure Terminal A is running `npm start`.
 - **Non-Default Port**: Set `APP_URL` in Terminal B (e.g., `APP_URL=http://localhost:4000 node scripts/check_sprint1_auth.js`).
+
+
