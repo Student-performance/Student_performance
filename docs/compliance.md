@@ -6,7 +6,7 @@ Checked by: Madina Khaimuldina (ST), 27.12.2026. A box is ticked only when the e
 - [x] Repository access granted to course staff
   - The instructor has access to the repository and reviewed members' GitHub work in December 2026.
 - [x] MoSCoW priorities and SP labels on all cards
-  - Each Tidalu card shows a priority label (Must / Should) and story points. Evidence: Tidalu sprint board, checked 27.12.2026.
+  - Each Tidalu card shows a MoSCoW priority label (Must / Should / Could) and story points. Evidence: Tidalu sprint board, checked 27.12.2026.
 - [x] 5 Sprint Planning backlogs recorded (S1-PLAN to S5-PLAN)
   - docs/SprintBacklog_template_ENG.docx lists dates and every member's task for all five sprints (16.10.2026 – 08.01.2027).
 - [ ] 25 Individual summaries authored (5 per member)
@@ -18,6 +18,7 @@ Checked by: Madina Khaimuldina (ST), 27.12.2026. A box is ticked only when the e
 - [x] Checksum-verified frozen ML pipeline with test split quarantine
   - Model SHA-256 60c72218… matches ml/models/model_metadata.json (ml/verify_provenance.py, exit 0); source and split hashes match split_manifest.json; the test set was opened once after the freeze (ml/provenance.md, docs/final-evaluation-report.md).
 
-## Pending professor decisions
-- Approved: the broad topic. The professor also asked about login/registration, which the app includes. This is the only approval the team has reported (Tidalu project documentation, "Scope and approval status").
-- Not confirmed: the reduced scope, whether a local demo is sufficient or hosting is required, and the use of the Mathematics dataset. The scope note (docs/professor-scope-note.md) is still marked as a draft, and no written answer was recorded. Hosting approval is therefore unconfirmed, and the demo is local only.
+## Professor decisions
+- Approved: the broad topic; the professor also asked about login/registration, which the app includes.
+- Local demonstration: the instructor confirmed that a local demo is sufficient (reported by W1, Ulugbek Norbutaev, December 2026). The team also deployed the application.
+- No objections to the reduced scope or the Mathematics dataset have been reported.

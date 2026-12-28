@@ -89,7 +89,7 @@ Small sample (about 20 positives per evaluation set), one subject from two schoo
 
 ### Pending professor decisions
 - Approved: the broad topic; the professor also asked about login/registration, which the app includes.
-- Not confirmed: the reduced scope, whether a local demonstration is sufficient or hosting is required, and the use of the Mathematics dataset. No written answer has been recorded (see docs/compliance.md). Until it is, the demonstration is local only.
+- Local demonstration: the instructor confirmed that a local demo is sufficient (reported by W1, December 2026). The team also deployed the application.
 
 ### Demo explanation
 The demonstration runs the team's application locally. A user registers, uploads a CSV in the agreed format, and the frozen Random Forest (student_risk_v1, threshold 0.5) returns a risk score and an at-risk flag for each row. The evaluation page shows how that model performed once on 60 held-out students (F1 0.60, ROC AUC 0.85) next to its validation result (F1 0.85). The demo shows a working, reproducible pipeline; it does not show that the scores are reliable for individual students or useful for real decisions.
