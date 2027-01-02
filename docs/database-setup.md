@@ -22,6 +22,7 @@
 - Migrations: `001_initial_schema.sql` (tables) and `002_run_integrity.sql` (insert-time integrity triggers).
 - Both commands are safe to repeat: a second `migrate` applies nothing and a second `seed` creates no duplicate account.
 - Starting the server (`npm start`) also applies pending migrations, but it does not run the seed.
+- The Docker image is different: its start command is `npm run seed && npm start`, so the demo account is created (or kept) at every container start.
 
 ## Demo reset (disposable synthetic data only)
 A reset is a deliberate manual recreation of the database. Use it only on a disposable database that holds synthetic data. Never use it on real student data or on someone else's work.

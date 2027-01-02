@@ -5,7 +5,8 @@ This appendix describes the data used by the project: where it comes from, which
 ## 1. Source and citation
 - Dataset: Student Performance, UCI Machine Learning Repository. Subject used: Mathematics, file `student-mat.csv` (a copy is kept at `data/student-mat.csv`).
 - Page: https://archive.ics.uci.edu/dataset/320/student+performance
-- Download used for the audit: https://archive.ics.uci.edu/static/public/320/student+performance.zip (SHA-256 `e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80`).
+- Download: https://archive.ics.uci.edu/static/public/320/student+performance.zip
+- SHA-256 of `student-mat.csv`: `e47f9ee225e1ee6e69b7564e6dac7123e80b8486677fe111f351964cef5dec80` (recorded in `docs/data-audit.md`).
 - Citation: Cortez, P. (2008). Student Performance [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T
 - Original paper: P. Cortez and A. Silva (2008), "Using data mining to predict secondary school student performance", Proceedings of the 5th Annual Future Business Technology Conference.
 - License: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
@@ -71,7 +72,7 @@ The source file has no missing values. The application does not impute anything:
 
 ## 7. Disposable seed and demo handling
 - Local database file: `data/app.sqlite` (Docker: `/app/data/app.db`). Both are ignored by Git.
-- Create a fresh database with `npm run migrate` and `npm run seed`. The seed creates one synthetic demo account (`admin` / `password123`), for local demonstration only.
+- Create a fresh database with `npm run migrate` and `npm run seed`. The seed creates one synthetic demo account (`admin` / `password123`), for demonstration only. The Docker image runs the seed at every start (`npm run seed && npm start`), so a deployed container always has this account.
 - The demo reset is a deliberate manual recreation of a disposable database. Full steps and what is lost: [database-setup.md](database-setup.md).
 - Use only the public UCI file or the synthetic examples (`data/examples/student_two_rows.csv`). Never load data about real students into the demo.
 
@@ -83,4 +84,5 @@ The source file has no missing values. The application does not impute anything:
 - Predictions are statistical risk estimates, not decisions about students. They must not be used for academic tracking or penalties without human review.
 - Import limits: valid UTF-8, at most 1 MiB and 500 rows, exact column names, all 31 columns present, at most 50 error messages reported.
 - Database limits: a single local SQLite file, no backup or restore procedure, and integrity triggers that cover inserts only, not later updates.
+- The demo credentials are public (`admin` / `password123`). Anyone who can reach a deployed instance can sign in with them, so load only the public UCI file or the synthetic examples.
 - This is a course prototype. Its evidence does not establish production readiness.
